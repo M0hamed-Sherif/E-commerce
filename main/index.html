@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDO — Modern E-Commerce Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ================= HEADER ================= -->
+    <header class="site-header" id="top">
+        <div class="container header-inner">
+            <!-- Logo: Programmer Duck + MEDO -->
+            <a href="#top" class="brand" aria-label="Medo Home">
+                <svg class="brand__mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <rect x="2" y="2" width="44" height="44" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.5" />
+                    <path d="M12 40c0-6.2 5.4-10.5 12-10.5S36 33.8 36 40H12z" fill="#3B82F6" />
+                    <path d="M18.5 30.2 24 35l5.5-4.8" stroke="#E2E8F0" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M21 36.2l-1.8 1.5L21 39.2M27 36.2l1.8 1.5-1.8 1.5" stroke="#BFDBFE" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="24" cy="20.5" r="10.2" fill="#FACC15" />
+                    <path d="M21.5 10.8c1-2.6 4.2-3 5-0.8" stroke="#FACC15" stroke-width="2.6" stroke-linecap="round" />
+                    <circle cx="19.5" cy="19.8" r="3.6" fill="#FEF08A" stroke="#0F172A" stroke-width="1.8" />
+                    <circle cx="28.5" cy="19.8" r="3.6" fill="#FEF08A" stroke="#0F172A" stroke-width="1.8" />
+                    <line x1="23.1" y1="19.8" x2="24.9" y2="19.8" stroke="#0F172A" stroke-width="1.8" />
+                    <circle cx="19.5" cy="19.8" r="1.2" fill="#0F172A" />
+                    <circle cx="28.5" cy="19.8" r="1.2" fill="#0F172A" />
+                    <path d="M20.2 24.6c0-1.3 1.7-2.2 3.8-2.2s3.8.9 3.8 2.2c0 1.5-1.7 2.4-3.8 2.4s-3.8-.9-3.8-2.4z"
+                        fill="#F97316" />
+                    <path d="M21.2 24.8c1 .4 4.6.4 5.6 0" stroke="#C2410C" stroke-width="1.1" stroke-linecap="round" />
+                </svg>
+                <span class="brand__name">MEDO</span>
+            </a>
+
+            <!-- Simple Navigation -->
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="#top" class="nav-link">Home</a>
+                <a href="#shop" class="nav-link">Shop</a>
+                <a href="#about" class="nav-link">About</a>
+            </nav>
+
+            <!-- Cart Trigger Button -->
+            <button type="button" id="cart-toggle-btn" class="cart-trigger" aria-label="Open shopping cart"
+                aria-controls="cart-drawer" aria-expanded="false">
+                <svg class="cart-trigger__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span>Cart</span>
+                <span id="cart-count" class="cart-badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content" id="shop">
+        <div class="container">
+            <!-- Intro Banner -->
+            <section class="page-intro">
+                <h1 class="page-intro__title">Shop All Products</h1>
+                <p class="page-intro__text">Find everyday essentials with simple filters, sorting, and a live shopping cart.</p>
+            </section>
+
+            <!-- 2-Column Layout: Left Sidebar (250px) + Right Catalog -->
+            <div class="shop-layout">
+                <!-- LEFT SIDEBAR: Filters & Sorting -->
+                <aside class="sidebar" aria-label="Filter and sort products">
+                    <div id="filter-form" class="filter-panel" role="search">
+                        <h2 class="filter-panel__title">Filters</h2>
+
+                        <!-- Category Filter -->
+                        <div class="control-group">
+                            <label for="gender-filter" class="control-label">Category</label>
+                            <select id="gender-filter" name="category" class="control-input">
+                                <option value="all">All</option>
+                                <option value="men's clothing">Men's Clothing</option>
+                                <option value="women's clothing">Women's Clothing</option>
+                                <option value="jewelery">Jewelery</option>
+                                <option value="electronics">Electronics</option>
+                            </select>
+                        </div>
+
+                        <!-- Price Range Filter -->
+                        <div class="control-group">
+                            <span class="control-label">Price Range ($)</span>
+                            <div class="price-row">
+                                <input type="number" id="min-price" name="minPrice" class="control-input" min="0"
+                                    step="0.01" placeholder="Min" aria-label="Minimum price">
+                                <span class="price-dash">-</span>
+                                <input type="number" id="max-price" name="maxPrice" class="control-input" min="0"
+                                    step="0.01" placeholder="Max" aria-label="Maximum price">
+                            </div>
+                        </div>
+
+                        <!-- Sort Dropdown -->
+                        <div class="control-group">
+                            <label for="sort-select" class="control-label">Sort By</label>
+                            <select id="sort-select" name="sort" class="control-input">
+                                <option value="default">Featured</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="rating-desc">Rating: High to Low</option>
+                                <option value="rating-asc">Rating: Low to High</option>
+                                <option value="name-asc">Name: A–Z</option>
+                                <option value="name-desc">Name: Z–A</option>
+                            </select>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="filter-actions">
+                            <button type="button" id="apply-filters-btn" class="btn btn--primary btn--full">Apply Filters</button>
+                            <button type="button" id="reset-filters-btn" class="btn btn--ghost btn--full">Reset</button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- RIGHT MAIN AREA: Status, Grid & Pagination -->
+                <section class="catalog" aria-label="Product catalog">
+                    <div class="catalog-top">
+                        <p id="results-count" class="results-count">Loading products...</p>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="loading-state" class="loading-state" role="status" aria-live="polite">
+                        <div class="loading-banner">
+                            <span class="spinner" aria-hidden="true"></span>
+                            <span>Loading products...</span>
+                        </div>
+                        <div class="product-grid" aria-hidden="true">
+                            <div class="skeleton-card"><div class="skeleton-img skeleton"></div><div class="skeleton-body"><div class="skeleton-line skeleton"></div><div class="skeleton-line short skeleton"></div></div></div>
+                            <div class="skeleton-card"><div class="skeleton-img skeleton"></div><div class="skeleton-body"><div class="skeleton-line skeleton"></div><div class="skeleton-line short skeleton"></div></div></div>
+                            <div class="skeleton-card"><div class="skeleton-img skeleton"></div><div class="skeleton-body"><div class="skeleton-line skeleton"></div><div class="skeleton-line short skeleton"></div></div></div>
+                            <div class="skeleton-card"><div class="skeleton-img skeleton"></div><div class="skeleton-body"><div class="skeleton-line skeleton"></div><div class="skeleton-line short skeleton"></div></div></div>
+                            <div class="skeleton-card"><div class="skeleton-img skeleton"></div><div class="skeleton-body"><div class="skeleton-line skeleton"></div><div class="skeleton-line short skeleton"></div></div></div>
+                            <div class="skeleton-card"><div class="skeleton-img skeleton"></div><div class="skeleton-body"><div class="skeleton-line skeleton"></div><div class="skeleton-line short skeleton"></div></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="empty-state" class="state-box hidden" role="status">
+                        <h2 class="state-box__title">No matching products found</h2>
+                        <p class="state-box__text">Try changing the category or adjusting your min/max price.</p>
+                        <button type="button" id="empty-reset-btn" class="btn btn--primary">Clear Filters</button>
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="error-state" class="state-box hidden" role="alert">
+                        <h2 class="state-box__title">Unable to load products</h2>
+                        <p id="error-message" class="state-box__text">Check your API endpoint or connection and try again.</p>
+                        <button type="button" id="retry-btn" class="btn btn--primary">Retry</button>
+                    </div>
+
+                    <!-- Product Grid (6 items per page rendered by main.js) -->
+                    <div id="product-grid" class="product-grid hidden"></div>
+
+                    <!-- Pagination Controls -->
+                    <nav id="pagination" class="pagination hidden" aria-label="Product pagination">
+                        <button type="button" id="prev-page-btn" class="btn btn--secondary" disabled>&larr; Previous</button>
+                        <span id="page-indicator" class="page-indicator">Page 1 of 1</span>
+                        <button type="button" id="next-page-btn" class="btn btn--secondary" disabled>Next &rarr;</button>
+                    </nav>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer" id="about">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="footer-brand__name">MEDO</span>
+                <p class="footer-brand__text">Simple, modern online shopping built for speed and clarity.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#top" class="footer-link">Home</a>
+                <a href="#shop" class="footer-link">Shop</a>
+                <a href="#about" class="footer-link">About</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 MEDO Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ================= PRODUCT MODAL ("VIEW MORE") ================= -->
+    <div id="product-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <button type="button" id="close-modal-btn" class="icon-close modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-content">
+                <div class="modal-media">
+                    <img id="modal-img" src="" alt="">
+                </div>
+                <div class="modal-details">
+                    <div class="modal-badges">
+                        <span id="modal-category" class="badge">Category</span>
+                        <span id="modal-gender" class="badge badge--outline">Unisex</span>
+                    </div>
+                    <h2 id="modal-title" class="modal-title">Product Name</h2>
+                    <div class="modal-meta">
+                        <p id="modal-price" class="modal-price">$0.00</p>
+                        <span id="modal-rating" class="modal-rating">★ 0.0</span>
+                    </div>
+                    <p id="modal-description" class="modal-description"></p>
+                    <button type="button" id="modal-add-to-cart" class="btn btn--primary btn--lg btn--full" data-id="">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SHOPPING CART DRAWER ================= -->
+    <div id="cart-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title"
+        aria-hidden="true">
+        <div class="cart-drawer__header">
+            <div>
+                <h2 id="cart-drawer-title" class="cart-drawer__title">Shopping Cart</h2>
+                <p id="cart-subtitle" class="cart-drawer__subtitle">0 items in your bag</p>
+            </div>
+            <button type="button" id="close-cart-btn" class="icon-close" aria-label="Close cart">&times;</button>
+        </div>
+
+        <div class="cart-drawer__body">
+            <div id="cart-empty" class="cart-empty">
+                <p class="cart-empty__title">Your cart is empty</p>
+                <p class="cart-empty__text">Add products from the shop to see them here.</p>
+            </div>
+            <ul id="cart-items" class="cart-items"></ul>
+        </div>
+
+        <div class="cart-drawer__footer">
+            <div class="cart-summary">
+                <span>Total Price</span>
+                <span id="cart-total" class="cart-summary__total">$0.00</span>
+            </div>
+            <div class="cart-footer-actions">
+                <button type="button" id="clear-cart-btn" class="btn btn--ghost">Clear</button>
+                <button type="button" id="checkout-btn" class="btn btn--primary btn--full">Checkout</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- JavaScript (untouched) -->
+    <script src="main.js" defer></script>
+</body>
+
+</html>
